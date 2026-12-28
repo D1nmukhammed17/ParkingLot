@@ -1,0 +1,279 @@
+﻿* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f3f6fb;
+    color: #172033;
+}
+
+.topbar {
+    height: 72px;
+    background: #111c35;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 7%;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.logo span {
+    color: #42d6a4;
+}
+
+.top-label {
+    color: #b8c5da;
+    font-size: 14px;
+}
+
+.container {
+    max-width: 1250px;
+    margin: 0 auto;
+    padding: 42px 24px;
+}
+
+.welcome {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(120deg, #17294c, #254d78);
+    color: white;
+    border-radius: 20px;
+    padding: 35px 42px;
+    margin-bottom: 25px;
+}
+
+.eyebrow {
+    color: #43bfa0;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    margin-bottom: 10px;
+}
+
+.welcome h1 {
+    font-size: 34px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #d2dced;
+    font-size: 14px;
+}
+
+.welcome-icon {
+    font-size: 65px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.stat-card, .panel {
+    background: white;
+    border: 1px solid #e7ebf2;
+    border-radius: 16px;
+    padding: 23px;
+    box-shadow: 0 5px 20px rgba(20, 40, 70, .04);
+}
+
+.stat-icon {
+    font-size: 25px;
+}
+
+.stat-card p {
+    color: #7b879b;
+    font-size: 13px;
+    margin: 13px 0 7px;
+}
+
+.stat-card h2 {
+    font-size: 27px;
+}
+
+.content-grid {
+    display: grid;
+    grid-template-columns: 340px 1fr;
+    gap: 20px;
+    align-items: start;
+}
+
+.panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.panel-heading h2 {
+    font-size: 21px;
+}
+
+.heading-icon {
+    background: #e5f8f1;
+    color: #159c75;
+    border-radius: 10px;
+    padding: 9px 13px;
+    font-size: 22px;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    margin: 17px 0 8px;
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #dce3ed;
+    border-radius: 9px;
+    outline: none;
+    font-size: 14px;
+}
+
+input:focus {
+    border-color: #159c75;
+}
+
+.primary-button {
+    width: 100%;
+    border: none;
+    border-radius: 9px;
+    background: #159c75;
+    color: white;
+    padding: 14px;
+    margin-top: 22px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.primary-button:hover {
+    background: #107e60;
+}
+
+.hint {
+    color: #8994a6;
+    font-size: 12px;
+    margin-top: 13px;
+}
+
+.count {
+    color: #159c75;
+    background: #e5f8f1;
+    padding: 8px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 13px;
+}
+
+th {
+    color: #8290a4;
+    text-align: left;
+    font-size: 11px;
+    text-transform: uppercase;
+    padding: 13px 9px;
+    border-bottom: 1px solid #edf0f5;
+}
+
+td {
+    padding: 16px 9px;
+    border-bottom: 1px solid #edf0f5;
+}
+
+.price {
+    color: #159c75;
+    font-weight: 700;
+}
+
+.delete-button {
+    background: #fff0ef;
+    color: #d34c48;
+    border: none;
+    padding: 8px 10px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.empty {
+    text-align: center;
+    padding: 45px 15px;
+    color: #8793a6;
+}
+
+.empty div {
+    font-size: 42px;
+    margin-bottom: 12px;
+}
+
+.empty h3 {
+    color: #26334a;
+    margin-bottom: 8px;
+}
+
+.alert {
+    padding: 13px 17px;
+    border-radius: 9px;
+    margin-bottom: 18px;
+    font-size: 14px;
+}
+
+.alert.success {
+    background: #e5f8f1;
+    color: #107e60;
+}
+
+.alert.error {
+    background: #fff0ef;
+    color: #bd3f3b;
+}
+
+footer {
+    text-align: center;
+    color: #929db0;
+    font-size: 12px;
+    margin-top: 35px;
+}
+
+@media (max-width: 850px) {
+    .content-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome {
+        padding: 27px;
+    }
+
+    .welcome h1 {
+        font-size: 27px;
+    }
+
+    .top-label {
+        display: none;
+    }
+}
