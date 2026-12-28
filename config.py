@@ -1,0 +1,1 @@
+﻿HOUR_PRICE = 200
