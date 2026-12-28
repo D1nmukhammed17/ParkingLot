@@ -1,0 +1,133 @@
+﻿<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ParkingLot — Көлік тұрағы</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header class="topbar">
+        <div class="logo">P<span>.</span> ParkingLot</div>
+        <div class="top-label">Көлік тұрағын басқару жүйесі</div>
+    </header>
+
+    <main class="container">
+        <section class="welcome">
+            <div>
+                <p class="eyebrow">БАСҚАРУ ПАНЕЛІ</p>
+                <h1>Көлік тұрағы</h1>
+                <p class="subtitle">Автокөліктерді тіркеу және төлемді есептеу жүйесі.</p>
+            </div>
+            <div class="welcome-icon">🚘</div>
+        </section>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="alert {{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        <section class="stats">
+            <div class="stat-card">
+                <span class="stat-icon">🚗</span>
+                <p>Тұрақтағы көліктер</p>
+                <h2>{{ total_cars }}</h2>
+            </div>
+            <div class="stat-card">
+                <span class="stat-icon">💰</span>
+                <p>Жалпы төлем</p>
+                <h2>{{ "{:,.0f}".format(total_income).replace(",", " ") }} ₸</h2>
+            </div>
+            <div class="stat-card">
+                <span class="stat-icon">⏱️</span>
+                <p>1 сағат бағасы</p>
+                <h2>{{ hour_price }} ₸</h2>
+            </div>
+        </section>
+
+        <section class="content-grid">
+            <div class="panel form-panel">
+                <div class="panel-heading">
+                    <div>
+                        <p class="eyebrow">ЖАҢА ЖАЗБА</p>
+                        <h2>Көлік қосу</h2>
+                    </div>
+                    <span class="heading-icon">＋</span>
+                </div>
+
+                <form action="{{ url_for('add_car') }}" method="POST">
+                    <label for="plate">Көлік нөмірі</label>
+                    <input id="plate" name="plate" type="text"
+                           placeholder="Мысалы: 123ABC01" required>
+
+                    <label for="owner">Көлік иесінің аты</label>
+                    <input id="owner" name="owner" type="text"
+                           placeholder="Аты-жөні" required>
+
+                    <label for="hours">Тұрақ уақыты (сағат)</label>
+                    <input id="hours" name="hours" type="number"
+                           min="1" placeholder="Мысалы: 3" required>
+
+                    <button type="submit" class="primary-button">
+                        ＋ Көлік қосу
+                    </button>
+                </form>
+                <p class="hint">Төлем автоматты түрде есептеледі.</p>
+            </div>
+
+            <div class="panel cars-panel">
+                <div class="panel-heading">
+                    <div>
+                        <p class="eyebrow">ТІРКЕЛГЕН КӨЛІКТЕР</p>
+                        <h2>Тұрақ тізімі</h2>
+                    </div>
+                    <span class="count">{{ total_cars }} көлік</span>
+                </div>
+
+                {% if cars %}
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Нөмірі</th>
+                                    <th>Иесі</th>
+                                    <th>Уақыт</th>
+                                    <th>Төлем</th>
+                                    <th>Әрекет</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for car in cars %}
+                                <tr>
+                                    <td><strong>{{ car.plate }}</strong></td>
+                                    <td>{{ car.owner }}</td>
+                                    <td>{{ car.hours }} сағ.</td>
+                                    <td class="price">{{ "{:,.0f}".format(car.hours * hour_price).replace(",", " ") }} ₸</td>
+                                    <td>
+                                        <form action="{{ url_for('delete_car', car_id=car.id) }}"
+                                              method="POST">
+                                            <button class="delete-button" type="submit">
+                                                Шығару
+                                            </button>
+                                        </form>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <div class="empty">
+                        <div>🚙</div>
+                        <h3>Әзірге көлік жоқ</h3>
+                        <p>Бірінші автокөлікті қосу үшін форманы толтырыңыз.</p>
+                    </div>
+                {% endif %}
+            </div>
+        </section>
+
+        <footer>ParkingLot © 2026 · Көлік тұрағын басқару жүйесі</footer>
+    </main>
+</body>
+</html>
